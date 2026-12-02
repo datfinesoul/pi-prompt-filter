@@ -8,7 +8,10 @@ import { loadPatterns, matchesAnyPattern } from "../../src/patterns.ts";
 const extensionDirectory = dirname(fileURLToPath(import.meta.url));
 const defaultConfigPath = join(extensionDirectory, "config.json");
 
+import { registerConfigurationGuidance } from "../../src/configuration-guidance.ts";
+
 export default function promptFilter(pi: ExtensionAPI) {
+  registerConfigurationGuidance(pi, import.meta.url);
   // Bundled rules must always be valid; failing here reports a packaging error.
   const bundledPatterns = loadPatterns(defaultConfigPath);
   let patterns = bundledPatterns;
